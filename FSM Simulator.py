@@ -83,26 +83,27 @@ st.markdown(
     }
     .info-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-        gap: 0.5rem;
+        grid-template-columns: 1.35fr 0.82fr 0.83fr;
+        gap: 0.45rem;
         margin-bottom: 0.55rem;
     }
     .info-card {
         background: #f8fafc;
         border: 1px solid #cbd5e1;
         border-radius: 6px;
-        padding: 0.45rem 0.65rem;
+        padding: 0.45rem 0.55rem;
     }
     .info-label {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 600;
         color: #64748b;
         margin-bottom: 2px;
     }
     .info-val {
-        font-size: 0.94rem;
+        font-size: clamp(0.78rem, 2.8vw, 0.94rem);
         font-weight: 700;
         color: #0f172a;
+        line-height: 1.25;
         word-break: break-word;
     }
     .result-box {
@@ -129,9 +130,9 @@ st.markdown(
         color: #713f12;
     }
     .legend-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 0.45rem 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
         background: #f8fafc;
         border: 1px solid #cbd5e1;
         border-radius: 6px;
@@ -811,10 +812,10 @@ with col_graf:
             """
         <div class="legend-grid">
             <div class="legend-item"><span class="arrow-icon">→</span> <span><b>Panah start:</b> State Awal</span></div>
-            <div class="legend-item">🟡 <span><b>Kuning:</b> Sedang berjalan</span></div>
             <div class="legend-item">⚪ <span><b>Lingkaran Tunggal:</b> State Biasa</span></div>
-            <div class="legend-item">🟢 <span><b>Hijau:</b> Diterima (ACCEPTED)</span></div>
             <div class="legend-item">⭕ <span><b>Lingkaran Ganda:</b> State Akhir</span></div>
+            <div class="legend-item">🟡 <span><b>Kuning:</b> Sedang berjalan</span></div>
+            <div class="legend-item">🟢 <span><b>Hijau:</b> Diterima (ACCEPTED)</span></div>
             <div class="legend-item">🔴 <span><b>Merah:</b> Ditolak (REJECTED)</span></div>
         </div>
         """,
