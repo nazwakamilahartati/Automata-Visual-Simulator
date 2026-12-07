@@ -8,7 +8,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Styling kompak (no-scroll), sejajar dan rapi
+# Styling kompak (no-scroll), sejajar, rapi, dan responsif di layar HP
 st.markdown(
     """
 <style>
@@ -153,6 +153,26 @@ st.markdown(
         font-size: 0.95rem;
         width: 16px;
         text-align: center;
+        flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+        .block-container {
+            padding-left: 0.85rem;
+            padding-right: 0.85rem;
+        }
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+        .info-val {
+            white-space: normal;
+        }
+        .legend-grid {
+            grid-template-columns: 1fr;
+            gap: 0.4rem;
+        }
+        .legend-item {
+            white-space: normal;
+        }
     }
 </style>
 """,
