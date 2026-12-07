@@ -8,7 +8,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Styling kompak (no-scroll), sejajar, rapi, dan responsif di layar HP
+# Styling kompak, sejajar, rapi, dan responsif di layar HP maupun desktop
 st.markdown(
     """
 <style>
@@ -83,7 +83,7 @@ st.markdown(
     }
     .info-grid {
         display: grid;
-        grid-template-columns: 1.35fr 0.85fr 0.8fr;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
         gap: 0.5rem;
         margin-bottom: 0.55rem;
     }
@@ -103,7 +103,7 @@ st.markdown(
         font-size: 0.94rem;
         font-weight: 700;
         color: #0f172a;
-        white-space: nowrap;
+        word-break: break-word;
     }
     .result-box {
         padding: 0.6rem 0.8rem;
@@ -130,8 +130,8 @@ st.markdown(
     }
     .legend-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.45rem 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.45rem 0.85rem;
         background: #f8fafc;
         border: 1px solid #cbd5e1;
         border-radius: 6px;
@@ -139,12 +139,15 @@ st.markdown(
         font-size: 0.8rem;
         color: #1e293b;
         margin-top: 0.55rem;
+        box-sizing: border-box;
+        width: 100%;
     }
     .legend-item {
         display: flex;
         align-items: center;
         gap: 7px;
-        white-space: nowrap;
+        white-space: normal;
+        line-height: 1.3;
     }
     .arrow-icon {
         display: inline-block;
@@ -154,25 +157,6 @@ st.markdown(
         width: 16px;
         text-align: center;
         flex-shrink: 0;
-    }
-    @media (max-width: 768px) {
-        .block-container {
-            padding-left: 0.85rem;
-            padding-right: 0.85rem;
-        }
-        .info-grid {
-            grid-template-columns: 1fr;
-        }
-        .info-val {
-            white-space: normal;
-        }
-        .legend-grid {
-            grid-template-columns: 1fr;
-            gap: 0.4rem;
-        }
-        .legend-item {
-            white-space: normal;
-        }
     }
 </style>
 """,
